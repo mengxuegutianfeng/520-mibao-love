@@ -1,0 +1,478 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>送给咪宝的 520 告白信</title>
+  <meta name="description" content="一封写给咪宝的 520 告白信。">
+  <style>
+    :root {
+      --bg: #fff7f5;
+      --bg-soft: #ffe7e6;
+      --card: rgba(255, 255, 255, 0.72);
+      --line: rgba(184, 98, 120, 0.18);
+      --text: #5e3041;
+      --text-soft: #8d6071;
+      --accent: #e46f8e;
+      --accent-deep: #c74f73;
+      --gold: #f1c48b;
+      --shadow: 0 24px 60px rgba(190, 105, 128, 0.18);
+    }
+
+    * {
+      box-sizing: border-box;
+    }
+
+    html {
+      scroll-behavior: smooth;
+    }
+
+    body {
+      margin: 0;
+      min-height: 100vh;
+      font-family: "Segoe UI", "PingFang SC", "Hiragino Sans GB", "Microsoft YaHei", sans-serif;
+      color: var(--text);
+      background:
+        radial-gradient(circle at top left, rgba(255, 210, 218, 0.95), transparent 32%),
+        radial-gradient(circle at 85% 15%, rgba(255, 238, 198, 0.9), transparent 24%),
+        radial-gradient(circle at bottom right, rgba(255, 198, 214, 0.88), transparent 28%),
+        linear-gradient(180deg, #fff8f7 0%, #fff1ee 48%, #ffe7ea 100%);
+      overflow-x: hidden;
+    }
+
+    body::before,
+    body::after {
+      content: "";
+      position: fixed;
+      inset: auto;
+      width: 260px;
+      height: 260px;
+      border-radius: 50%;
+      filter: blur(28px);
+      opacity: 0.45;
+      pointer-events: none;
+      z-index: 0;
+    }
+
+    body::before {
+      top: -70px;
+      left: -80px;
+      background: rgba(255, 198, 208, 0.9);
+    }
+
+    body::after {
+      right: -80px;
+      bottom: -80px;
+      background: rgba(248, 199, 151, 0.85);
+    }
+
+    .hearts {
+      position: fixed;
+      inset: 0;
+      pointer-events: none;
+      overflow: hidden;
+      z-index: 0;
+    }
+
+    .heart {
+      position: absolute;
+      bottom: -10vh;
+      color: rgba(228, 111, 142, 0.22);
+      font-size: clamp(16px, 2vw, 28px);
+      animation: rise linear infinite;
+    }
+
+    .heart:nth-child(1) { left: 8%; animation-duration: 14s; animation-delay: 0s; }
+    .heart:nth-child(2) { left: 19%; animation-duration: 12s; animation-delay: 2s; }
+    .heart:nth-child(3) { left: 31%; animation-duration: 16s; animation-delay: 1s; }
+    .heart:nth-child(4) { left: 48%; animation-duration: 13s; animation-delay: 4s; }
+    .heart:nth-child(5) { left: 66%; animation-duration: 17s; animation-delay: 3s; }
+    .heart:nth-child(6) { left: 80%; animation-duration: 15s; animation-delay: 5s; }
+    .heart:nth-child(7) { left: 91%; animation-duration: 11s; animation-delay: 2s; }
+
+    .page {
+      position: relative;
+      z-index: 1;
+      width: min(100%, 1080px);
+      margin: 0 auto;
+      padding: 20px 16px 72px;
+    }
+
+    .hero {
+      min-height: 100vh;
+      display: grid;
+      align-items: center;
+      padding: 16px 0 36px;
+    }
+
+    .hero-card,
+    .letter-card,
+    .promise-card {
+      position: relative;
+      overflow: hidden;
+      background: var(--card);
+      border: 1px solid rgba(255, 255, 255, 0.68);
+      box-shadow: var(--shadow);
+      backdrop-filter: blur(18px);
+    }
+
+    .hero-card {
+      border-radius: 32px;
+      padding: 28px 22px;
+    }
+
+    .hero-card::before,
+    .letter-card::before,
+    .promise-card::before {
+      content: "";
+      position: absolute;
+      inset: 0;
+      background: linear-gradient(135deg, rgba(255, 255, 255, 0.45), transparent 45%);
+      pointer-events: none;
+    }
+
+    .eyebrow {
+      display: inline-flex;
+      align-items: center;
+      gap: 8px;
+      padding: 8px 14px;
+      border-radius: 999px;
+      background: rgba(255, 255, 255, 0.65);
+      color: var(--accent-deep);
+      letter-spacing: 0.08em;
+      font-size: 13px;
+    }
+
+    h1 {
+      margin: 18px 0 14px;
+      font-size: clamp(42px, 9vw, 86px);
+      line-height: 0.96;
+      letter-spacing: -0.04em;
+    }
+
+    .hero-subtitle {
+      margin: 0;
+      max-width: 680px;
+      font-size: clamp(16px, 4.1vw, 22px);
+      line-height: 1.8;
+      color: var(--text-soft);
+    }
+
+    .highlight {
+      color: var(--accent);
+      text-shadow: 0 6px 18px rgba(228, 111, 142, 0.16);
+    }
+
+    .hero-actions {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 12px;
+      margin-top: 26px;
+    }
+
+    .button {
+      appearance: none;
+      border: 0;
+      border-radius: 999px;
+      padding: 14px 22px;
+      font-size: 15px;
+      font-weight: 600;
+      text-decoration: none;
+      cursor: pointer;
+      transition: transform 180ms ease, box-shadow 180ms ease, background 180ms ease;
+    }
+
+    .button:hover {
+      transform: translateY(-2px);
+    }
+
+    .button-primary {
+      color: #fff;
+      background: linear-gradient(135deg, var(--accent), var(--accent-deep));
+      box-shadow: 0 18px 28px rgba(199, 79, 115, 0.28);
+    }
+
+    .button-secondary {
+      color: var(--accent-deep);
+      background: rgba(255, 255, 255, 0.72);
+      border: 1px solid rgba(228, 111, 142, 0.18);
+    }
+
+    .hero-note {
+      margin-top: 20px;
+      font-size: 13px;
+      color: var(--text-soft);
+    }
+
+    .stats {
+      display: grid;
+      grid-template-columns: repeat(3, minmax(0, 1fr));
+      gap: 12px;
+      margin-top: 30px;
+    }
+
+    .stat {
+      border-radius: 22px;
+      padding: 18px 14px;
+      background: rgba(255, 255, 255, 0.58);
+      border: 1px solid rgba(228, 111, 142, 0.12);
+      text-align: center;
+    }
+
+    .stat strong {
+      display: block;
+      font-size: 24px;
+      color: var(--accent-deep);
+    }
+
+    .section {
+      padding-top: 22px;
+    }
+
+    .section-title {
+      margin: 0 0 16px;
+      font-size: clamp(28px, 7vw, 42px);
+      letter-spacing: -0.03em;
+    }
+
+    .letter-card {
+      border-radius: 30px;
+      padding: 24px 20px;
+    }
+
+    .letter {
+      margin: 0;
+      font-size: clamp(16px, 4vw, 19px);
+      line-height: 2;
+      color: #714354;
+      white-space: pre-line;
+    }
+
+    .signature {
+      margin-top: 22px;
+      font-size: 15px;
+      color: var(--text-soft);
+    }
+
+    .promise-grid {
+      display: grid;
+      gap: 14px;
+      margin-top: 16px;
+    }
+
+    .promise-card {
+      border-radius: 26px;
+      padding: 20px 18px;
+    }
+
+    .promise-card h3 {
+      margin: 0 0 8px;
+      font-size: 20px;
+    }
+
+    .promise-card p {
+      margin: 0;
+      color: var(--text-soft);
+      line-height: 1.75;
+    }
+
+    .footer {
+      padding-top: 30px;
+      text-align: center;
+      color: var(--text-soft);
+      font-size: 13px;
+    }
+
+    .music-toggle {
+      position: fixed;
+      right: 16px;
+      bottom: 16px;
+      z-index: 3;
+      width: 52px;
+      height: 52px;
+      border-radius: 50%;
+      border: 0;
+      background: linear-gradient(135deg, rgba(228, 111, 142, 0.96), rgba(199, 79, 115, 0.96));
+      color: #fff;
+      box-shadow: 0 18px 36px rgba(199, 79, 115, 0.28);
+      cursor: pointer;
+    }
+
+    .reveal {
+      opacity: 0;
+      transform: translateY(22px);
+      animation: fadeUp 900ms ease forwards;
+    }
+
+    .delay-1 { animation-delay: 120ms; }
+    .delay-2 { animation-delay: 240ms; }
+    .delay-3 { animation-delay: 360ms; }
+
+    @keyframes fadeUp {
+      to {
+        opacity: 1;
+        transform: translateY(0);
+      }
+    }
+
+    @keyframes rise {
+      0% {
+        transform: translate3d(0, 0, 0) scale(0.8) rotate(0deg);
+        opacity: 0;
+      }
+      12% {
+        opacity: 1;
+      }
+      100% {
+        transform: translate3d(20px, -120vh, 0) scale(1.2) rotate(20deg);
+        opacity: 0;
+      }
+    }
+
+    @media (min-width: 768px) {
+      .page {
+        padding: 28px 24px 88px;
+      }
+
+      .hero-card,
+      .letter-card {
+        padding: 34px 34px;
+      }
+
+      .promise-grid {
+        grid-template-columns: repeat(3, minmax(0, 1fr));
+      }
+    }
+
+    @media (max-width: 560px) {
+      .stats {
+        grid-template-columns: 1fr;
+      }
+
+      .hero {
+        padding-top: 8px;
+      }
+
+      .hero-card {
+        border-radius: 28px;
+      }
+    }
+  </style>
+</head>
+<body>
+  <div class="hearts" aria-hidden="true">
+    <span class="heart">❤</span>
+    <span class="heart">❤</span>
+    <span class="heart">❤</span>
+    <span class="heart">❤</span>
+    <span class="heart">❤</span>
+    <span class="heart">❤</span>
+    <span class="heart">❤</span>
+  </div>
+
+  <main class="page">
+    <section class="hero">
+      <div class="hero-card reveal">
+        <div class="eyebrow">520 · 想把心意认真说给咪宝听</div>
+        <h1>喜欢你，<br><span class="highlight">不是一时兴起。</span></h1>
+        <p class="hero-subtitle">
+          咪宝，这不是一段匆忙写下的话，而是我认真准备给你的告白。
+          如果你愿意，就把今天当成一个温柔的开始。
+        </p>
+        <div class="hero-actions">
+          <a class="button button-primary" href="#letter">打开这封信</a>
+          <button class="button button-secondary" id="shareButton" type="button">复制当前链接</button>
+        </div>
+        <p class="hero-note">建议在手机上打开，会更像一封专门为你写的浪漫小页面。</p>
+        <div class="stats reveal delay-1">
+          <div class="stat">
+            <strong>520</strong>
+            <span>今天的心动指数</span>
+          </div>
+          <div class="stat">
+            <strong>100%</strong>
+            <span>真心，没有保留</span>
+          </div>
+          <div class="stat">
+            <strong>∞</strong>
+            <span>想陪你很久很久</span>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <section class="section" id="letter">
+      <h2 class="section-title reveal">写给咪宝的小情书</h2>
+      <div class="letter-card reveal delay-1">
+        <p class="letter">咪宝：
+
+          从遇见你的那一刻起，
+          我的生活就开始有了更柔软的颜色。
+
+          我会期待你的消息，
+          会因为你的一句关心开心很久，
+          也会在平凡的日子里，
+          一次次确认自己是真的越来越喜欢你。
+
+          你的出现，让“以后”这个词，
+          变得具体，也变得值得期待。
+
+          所以今天，
+          我想认真地问你一次：
+          你愿意和我一起，
+          把往后的日子过成我们喜欢的样子吗？</p>
+        <div class="signature">想把偏爱都给咪宝的我</div>
+      </div>
+    </section>
+
+    <section class="section">
+      <h2 class="section-title reveal">如果是我们</h2>
+      <div class="promise-grid">
+        <article class="promise-card reveal delay-1">
+          <h3>一起散步</h3>
+          <p>晚风、路灯、奶茶和碎碎念，平平常常的夜晚也会变得很浪漫。</p>
+        </article>
+        <article class="promise-card reveal delay-2">
+          <h3>认真陪伴</h3>
+          <p>开心时分享喜悦，难过时给你拥抱，不敷衍，不缺席，不让你一个人撑着。</p>
+        </article>
+        <article class="promise-card reveal delay-3">
+          <h3>把你放在心上</h3>
+          <p>记住你的喜好、照顾你的情绪，也在每一个普通日子里，继续认真喜欢你。</p>
+        </article>
+      </div>
+    </section>
+
+    <div class="footer reveal delay-3">
+      520 快乐 · 页面支持手机预览与链接分享
+    </div>
+  </main>
+
+  <button class="music-toggle" id="blessButton" type="button" aria-label="点击查看告白">
+    ❤
+  </button>
+
+  <script>
+    const shareButton = document.getElementById("shareButton");
+    const blessButton = document.getElementById("blessButton");
+
+    shareButton.addEventListener("click", async () => {
+      const url = window.location.href;
+      try {
+        await navigator.clipboard.writeText(url);
+        shareButton.textContent = "链接已复制";
+        setTimeout(() => {
+          shareButton.textContent = "复制当前链接";
+        }, 1800);
+      } catch (error) {
+        window.prompt("复制这个链接发给 TA", url);
+      }
+    });
+
+    blessButton.addEventListener("click", () => {
+      const message = "咪宝，我喜欢你，想和你一起把平凡的日子过成浪漫的故事。";
+      window.alert(message);
+    });
+  </script>
+</body>
+</html>
