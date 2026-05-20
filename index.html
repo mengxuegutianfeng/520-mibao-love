@@ -240,6 +240,52 @@
       padding: 24px 20px;
     }
 
+    .photo-card {
+      position: relative;
+      overflow: hidden;
+      margin-top: 8px;
+      border-radius: 30px;
+      padding: 16px;
+      background: var(--card);
+      border: 1px solid rgba(255, 255, 255, 0.68);
+      box-shadow: var(--shadow);
+      backdrop-filter: blur(18px);
+    }
+
+    .photo-card::before {
+      content: "";
+      position: absolute;
+      inset: 0;
+      background: linear-gradient(135deg, rgba(255, 255, 255, 0.45), transparent 45%);
+      pointer-events: none;
+    }
+
+    .photo-frame {
+      position: relative;
+      z-index: 1;
+      margin: 0;
+    }
+
+    .photo-frame img {
+      display: block;
+      width: 100%;
+      max-height: 70vh;
+      object-fit: cover;
+      border-radius: 22px;
+      border: 1px solid rgba(228, 111, 142, 0.14);
+      box-shadow: 0 18px 30px rgba(190, 105, 128, 0.16);
+    }
+
+    .photo-caption {
+      position: relative;
+      z-index: 1;
+      margin: 14px 4px 2px;
+      text-align: center;
+      color: var(--text-soft);
+      font-size: 14px;
+      line-height: 1.7;
+    }
+
     .letter {
       margin: 0;
       font-size: clamp(16px, 4vw, 19px);
@@ -335,7 +381,8 @@
       }
 
       .hero-card,
-      .letter-card {
+      .letter-card,
+      .photo-card {
         padding: 34px 34px;
       }
 
@@ -398,6 +445,15 @@
             <span>想陪你很久很久</span>
           </div>
         </div>
+      </div>
+    </section>
+
+    <section class="section">
+      <div class="photo-card reveal delay-1">
+        <figure class="photo-frame">
+          <img src="./picture.jpg" alt="写给咪宝的纪念照片">
+        </figure>
+        <p class="photo-caption">把这一刻也放进这封小小的告白里。</p>
       </div>
     </section>
 
